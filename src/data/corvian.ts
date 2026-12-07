@@ -11,9 +11,11 @@ export const corvian = {
   raven: '/corvian/raven-still.webp',
   backdrop: '/corvian/backdrop.webp',
   backdropMobile: '/corvian/backdrop-mobile.webp',
-  tagline: 'Websites and web apps that help Ontario businesses ship.',
+  // Matches the corvianlabs.com home hero (Dec 2026); the accent is set in italic teal.
+  taglineLead: 'Websites and software that help small businesses, clinics and non-profits',
+  taglineAccent: 'do more with less',
   intro:
-    'My one-person web design and development studio in Cambridge, Ontario. I build websites, booking systems and custom web apps for small businesses, clinics, non-profits and startups across Kitchener-Waterloo, Guelph and beyond.',
+    'More enquiries, bookings and donations. Less time on phone calls, paperwork and admin. Corvian Labs is my one-person web design and development studio in Cambridge, Ontario, serving Kitchener-Waterloo, Guelph and clients across Ontario, Canada and the US.',
   nameNote: 'The name comes from the crow: intelligence, adaptability and problem-solving.',
 } as const;
 
@@ -24,16 +26,46 @@ export interface CorvianService {
 }
 
 export const corvianServices: CorvianService[] = [
-  { slug: 'websites', name: 'Website design & development', short: 'Fast, accessible websites designed around your customers and your search traffic.' },
-  { slug: 'web-apps', name: 'Custom web apps & software', short: 'Booking systems, customer portals, dashboards and admin tools built to fit how your business actually runs.' },
-  { slug: 'chatbots', name: 'AI chatbots & help assistants', short: 'A help chat on your website that answers from your own content, in your own branding.' },
-  { slug: 'consulting', name: 'Consulting & software advice', short: 'A second set of eyes on your site, store or software, and help deciding what to keep, connect or replace.' },
-  { slug: 'care-plans', name: 'Maintenance & care plans', short: 'Updated, backed up, monitored and improving each month without hiring a developer.' },
+  { slug: 'websites', name: 'Websites that bring in customers', short: 'A website that shows up on Google, looks great on phones and turns visitors into enquiries, bookings and donations.' },
+  { slug: 'web-apps', name: 'Online booking & custom software', short: 'Online booking, customer portals and admin tools that replace the phone calls, spreadsheets and paperwork.' },
+  { slug: 'chatbots', name: 'AI help chat for your website', short: 'A help chat that answers your visitors’ questions 24/7 from your own information, so fewer calls and emails reach your team.' },
+  { slug: 'blog', name: 'A blog that brings customers to you', short: 'Done-for-you posts that answer what your customers search for, in your voice. I write them; you approve them.' },
+  { slug: 'consulting', name: 'Advice on your website & software', short: 'A review of the software you already pay for: quick wins, what to keep, and what you can stop paying for.' },
+  { slug: 'care-plans', name: 'Website care plans', short: 'Updates, backups and small changes every month, so you never have to think about your website.' },
+];
+
+/** Who Corvian Labs works with. Mirrors corvianlabs.com app/data/audiences.ts. */
+export interface CorvianAudience {
+  slug: string;
+  name: string;
+  examples: string;
+  howIHelp: string;
+}
+
+export const corvianAudiences: CorvianAudience[] = [
+  {
+    slug: 'small-businesses',
+    name: 'Small businesses',
+    examples: 'Trades, shops, studios and lesson providers',
+    howIHelp: 'A website that brings in enquiries, online booking that runs itself, and a help chat for the questions you get every day.',
+  },
+  {
+    slug: 'clinics',
+    name: 'Clinics',
+    examples: 'Physio, chiropractic, dental, wellness and vet clinics',
+    howIHelp: 'Online booking that frees up the front desk, clear service pages, and a site that helps you meet Ontario’s accessibility law (AODA).',
+  },
+  {
+    slug: 'non-profits',
+    name: 'Non-profits',
+    examples: 'Charities, animal shelters and community groups',
+    howIHelp: 'A website that turns visitors into volunteers, donors and adopters, and software reviews that cut costs for small teams.',
+  },
 ];
 
 export const corvianPrinciples: string[] = [
-  'Fixed quotes, no scope creep',
+  'One person, start to finish',
+  'Fixed price up front',
+  'Live in weeks, not months',
   'You own everything',
-  'Built to be maintained',
-  'Direct communication',
 ];

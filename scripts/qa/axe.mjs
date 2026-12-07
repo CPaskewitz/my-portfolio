@@ -29,6 +29,8 @@ for (const r of runs) {
     isMobile: r.isMobile,
     hasTouch: r.hasTouch,
     reducedMotion: r.reducedMotion,
+    // The enforced CSP blocks the injected axe script; bypass it for the audit only.
+    bypassCSP: true,
   });
   const page = await ctx.newPage();
   await page.goto(base, { waitUntil: 'networkidle' });

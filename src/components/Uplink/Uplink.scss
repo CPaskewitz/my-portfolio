@@ -162,6 +162,44 @@
     font-style: italic;
   }
 
+  &__subhead {
+    font-family: var(--cl-serif);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--cl-teal-light);
+    margin-top: var(--space-3);
+  }
+
+  &__audiences {
+    list-style: none;
+    display: grid;
+    gap: var(--space-3);
+
+    @include tablet {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__audience {
+    padding: var(--space-4);
+    border-radius: 10px;
+    border-top: 2px solid var(--cl-teal);
+    background: rgb(15 39 68 / 0.6);
+    backdrop-filter: blur(6px);
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+
+    p {
+      color: var(--cl-text-dim);
+      font-size: var(--step--1);
+    }
+  }
+
+  &__examples {
+    font-style: italic;
+  }
+
   &__services {
     list-style: none;
     display: grid;
