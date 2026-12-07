@@ -1,5 +1,5 @@
 import React from 'react';
-import { corvian, corvianPrinciples, corvianServices } from '../../data/corvian';
+import { corvian, corvianAudiences, corvianPrinciples, corvianServices } from '../../data/corvian';
 import ScanSeam from '../ScanSeam/ScanSeam';
 import Icon from '../Icon/Icon';
 import './Uplink.scss';
@@ -55,16 +55,28 @@ const Uplink: React.FC = () => (
             <h2 id="corvian-title" className="uplink__title">Corvian Labs</h2>
           </div>
           <p className="uplink__tagline">
-            Websites and web apps that help Ontario businesses <em>ship</em>.
+            {corvian.taglineLead} <em>{corvian.taglineAccent}</em>.
           </p>
           <p className="uplink__intro">{corvian.intro}</p>
           <p className="uplink__note">{corvian.nameNote}</p>
 
+          <h3 className="uplink__subhead">Who I help</h3>
+          <ul className="uplink__audiences">
+            {corvianAudiences.map((a) => (
+              <li key={a.slug} className="uplink__audience">
+                <h4 className="uplink__card-title">{a.name}</h4>
+                <p className="uplink__examples">{a.examples}</p>
+                <p>{a.howIHelp}</p>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="uplink__subhead">What I build</h3>
           <ul className="uplink__services">
             {corvianServices.map((s, i) => (
               <li key={s.slug} className="uplink__card">
                 <span className="uplink__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="uplink__card-title">{s.name}</h3>
+                <h4 className="uplink__card-title">{s.name}</h4>
                 <p>{s.short}</p>
               </li>
             ))}
